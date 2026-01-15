@@ -1,0 +1,319 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Profil Sekolah - Global Insight School</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif}
+body{background:#f4f6f9}
+
+  /* NAVBAR */
+  .navbar{
+    background:linear-gradient(135deg,#5DB1F3,#2e86c1);
+    box-shadow:0 4px 12px rgba(93,177,243,.3)
+  }
+  .navbar-brand{font-weight:700;font-size:1.4rem;color:white!important}
+  .navbar-nav .nav-link{
+    color:white!important;
+    padding:8px 16px;
+    border-radius:8px;
+    transition:.3s;
+  }
+  .navbar-nav .nav-link:hover{
+    background:rgba(255,255,255,.2);
+    transform:translateY(-2px)
+  }
+  .navbar-nav .nav-link.active{
+    background:rgba(255,255,255,.3);
+    font-weight:600
+  }
+
+  /* HEADER */
+  .page-header{
+    background:#2e86c1;
+    color:white;
+    padding:60px 0;
+    text-align:center
+  }
+
+  /* VISI MISI */
+  .vm-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    margin:80px auto;
+    max-width:1100px;
+  }
+
+  .vm-card{
+    position:relative;
+    border-radius:28px;
+    padding:55px;
+    background:white;
+    box-shadow:0 40px 80px rgba(0,0,0,.08);
+    transition:.5s;
+  }
+  .vm-card:hover{
+    transform:translateY(-12px) scale(1.03);
+    box-shadow:0 60px 120px rgba(0,0,0,.15);
+  }
+  .visi{background:linear-gradient(145deg,#f5f9ff,#eaf2ff)}
+  .misi{background:linear-gradient(145deg,#fff8ea,#ffefd1)}
+
+  .vm-title{
+    font-size:2.4rem;
+    font-weight:900;
+    color:#0b2c4d;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:30px;
+  }
+
+  .vm-card p{font-size:1.15rem;line-height:1.9}
+  .vm-card ul{list-style:none;padding:0}
+  .vm-card li{
+    margin-bottom:18px;
+    padding-left:40px;
+    position:relative;
+  }
+  .vm-card li::before{
+    content:"✔";
+    position:absolute;
+    left:0;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#4fa3e3,#2c7be5);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  /* TEAM */
+  .team-section{
+    padding:100px 10%;
+    text-align:center;
+    background:linear-gradient(135deg,#eef5ff,#f8fbff)
+  }
+  .team-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:40px
+  }
+  .team-card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,.1)
+  }
+  .team-photo{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    overflow:hidden;
+    margin:auto;
+    border:5px solid #4fa3e3
+  }
+  .team-photo img{width:100%;height:100%;object-fit:cover}
+
+
+    /* FOOTER */
+    .footer {
+    background: linear-gradient(135deg, #4fa3e3, #2c7be5);
+    color: white;
+    padding-top: 60px;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  .footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    padding: 0 40px 50px;
+  }
+
+  .footer h3 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .footer h4 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    position: relative;
+  }
+
+  .footer h4::after {
+    content: "";
+    width: 40px;
+    height: 3px;
+    background: #ffc107;
+    display: block;
+    margin-top: 8px;
+    border-radius: 5px;
+  }
+
+  .footer p,
+  .footer li {
+    color: rgba(255,255,255,0.9);
+    line-height: 1.8;
+    font-size: 0.95rem;
+  }
+
+  .footer-links ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .footer-links li {
+    margin-bottom: 8px;
+  }
+
+  .footer-contact i {
+    color: #ffc107;
+    margin-right: 10px;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.15);
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<div class="container d-flex justify-content-between align-items-center">
+<a class="navbar-brand" href="{% url 'home' %}">Global Insight School</a>
+<ul class="navbar-nav d-flex flex-row gap-2">
+<li><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+<li><a class="nav-link" href="{% url 'profile' %}">Profile</a></li>
+<li><a class="nav-link" href="{% url 'ppdb' %}">PPDB</a></li>
+<li><a class="nav-link" href="{% url 'galeri' %}">Galeri</a></li>
+<li><a class="nav-link" href="{% url 'lokasi' %}">Lokasi</a></li>
+</ul>
+</div>
+</nav>
+
+<!-- HEADER -->
+<section class="page-header">
+<h1>Profil Sekolah</h1>
+<p>Global Insight School</p>
+</section>
+
+<!-- ABOUT SECTION -->
+<section style="max-width:1100px;margin:80px auto;padding:60px;background:white;border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.08);text-align:center">
+
+  <h2 style="font-size:2.8rem;font-weight:900;color:#0b2c4d;margin-bottom:25px">
+    Tentang Global Insight School
+  </h2>
+
+  <p style="font-size:1.15rem;line-height:1.9;color:#555;max-width:900px;margin:auto">
+    Global Insight School adalah lembaga pendidikan modern yang berkomitmen untuk mencetak
+    generasi unggul dalam bidang akademik, karakter, dan keterampilan abad ke-21.
+    Sekolah ini mengintegrasikan kurikulum nasional dengan pendekatan pembelajaran berbasis teknologi
+    dan pengembangan potensi individu.
+  </p>
+
+  <p style="font-size:1.15rem;line-height:1.9;color:#555;max-width:900px;margin:30px auto 0">
+    Dengan tenaga pendidik profesional, fasilitas yang lengkap, serta lingkungan belajar yang aman dan kondusif,
+    Global Insight School menjadi tempat ideal bagi siswa untuk tumbuh menjadi pribadi yang berprestasi,
+    beretika, dan siap bersaing di tingkat global.
+  </p>
+
+</section>
+
+
+<!-- VISI MISI SECTION -->
+<div class="vm-grid">
+<div class="vm-card visi">
+<div class="vm-title">🎯 Visi</div>
+<p>Menjadi pusat keunggulan pendidikan berwawasan global.</p>
+</div>
+
+<div class="vm-card misi">
+<div class="vm-title">💡 Misi</div>
+<ul>
+<li>Pendidikan berbasis teknologi</li>
+<li>Membangun karakter</li>
+<li>Lingkungan inovatif</li>
+</ul>
+</div>
+</div>
+
+<!-- TEAM SECTION -->
+<section class="team-section">
+<h2>Tim Pengembang Website</h2>
+<div class="team-grid">
+
+<div class="team-card">
+<div class="team-photo"><img src="{% static 'assets/RASYA.jpeg' %}"></div>
+<h3>Muhamad Rasya Andrian</h3><span>NIM: 0110225111</span>
+</div>
+
+<div class="team-card">
+<div class="team-photo"><img src="{% static 'assets/NANA.jpeg' %}"></div>
+<h3>Anastasya Nadhia Amelia</h3><span>NIM: 0110225143</span>
+</div>
+
+<div class="team-card">
+<div class="team-photo"><img src="{% static 'assets/RAPI.jpeg' %}"></div>
+<h3>Rafi Nur Tsaqif Akhmad</h3><span>NIM: 0110225035</span>
+</div>
+
+<div class="team-card">
+<div class="team-photo"><img src="{% static 'assets/LUKMAN.jpeg' %}"></div>
+<h3>Lukman Ma'ruf</h3><span>NIM: 0110225103</span>
+</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-brand">
+      <h3>Global Insight School</h3>
+      <p>Jl. Pendidikan No. 123<br>Jakarta Selatan</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Unit Sekolah</h4>
+      <ul>
+        <li>SD Global Insight</li>
+        <li>SMP Global Insight</li>
+        <li>SMA Global Insight</li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Hubungi Kami</h4>
+      <p><i class="bi bi-envelope"></i> info@globalinsight.sch.id</p>
+      <p><i class="bi bi-telephone"></i> (021) 1234 5678</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Global Insight School — All Rights Reserved
+  </div>
+</footer>
+
+</body>
+</html>

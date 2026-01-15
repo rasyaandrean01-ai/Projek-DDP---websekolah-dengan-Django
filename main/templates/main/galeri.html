@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+{% load static %}
+<head>
+  <meta charset="UTF-8">
+  <title>Galeri - Global Insight School</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=999">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<div class="container d-flex justify-content-between align-items-center">
+<a class="navbar-brand" href="{% url 'home' %}">Global Insight School</a>
+<ul class="navbar-nav d-flex flex-row gap-2">
+<li><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+<li><a class="nav-link" href="{% url 'profile' %}">Profile</a></li>
+<li><a class="nav-link" href="{% url 'ppdb' %}">PPDB</a></li>
+<li><a class="nav-link" href="{% url 'galeri' %}">Galeri</a></li>
+<li><a class="nav-link" href="{% url 'lokasi' %}">Lokasi</a></li>
+</ul>
+</div>
+</nav>
+
+<!-- GALERI -->
+<main class="gallery-page">
+  <div class="gallery-header">
+    <h1>Galeri Fasilitas Sekolah</h1>
+    <p>Lingkungan belajar modern dan nyaman di Global Insight School</p>
+  </div>
+
+  <div class="gallery-grid">
+
+    <div class="gallery-card">
+      <img src="{% static 'assets/RUANG KELAS.png' %}" alt="Ruang Kelas">
+      <div class="gallery-info">
+        <h3>Ruang Kelas</h3>
+        <p>Kelas ber-AC dengan proyektor dan smart board</p>
+      </div>
+    </div>
+
+    <div class="gallery-card">
+      <img src="{% static 'assets/KANTIN.png' %}" alt="Kantin">
+      <div class="gallery-info">
+        <h3>Kantin Sekolah</h3>
+        <p>Menyediakan makanan sehat dan higienis</p>
+      </div>
+    </div>
+
+    <div class="gallery-card">
+      <img src="{% static 'assets/PERPUS.png' %}" alt="Perpustakaan">
+      <div class="gallery-info">
+        <h3>Perpustakaan</h3>
+        <p>Koleksi buku lengkap dan ruang baca nyaman</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-brand">
+      <h3>Global Insight School</h3>
+      <p>Jl. Pendidikan No. 123<br>Jakarta Selatan</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Unit Sekolah</h4>
+      <ul>
+        <li>SD Global Insight</li>
+        <li>SMP Global Insight</li>
+        <li>SMA Global Insight</li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Hubungi Kami</h4>
+      <p>info@globalinsight.sch.id</p>
+      <p>(021) 1234 5678</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Global Insight School — All Rights Reserved
+  </div>
+</footer>
+
+</body>
+</html>

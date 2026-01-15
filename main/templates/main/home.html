@@ -1,0 +1,317 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Home - Web Sekolah</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" 
+    rel="stylesheet">
+
+  <style>
+    body{
+      background:#f4f6f9;
+    }
+
+    /* NAVBAR */
+    .navbar{
+      background:linear-gradient(135deg,#5DB1F3,#2e86c1);
+      box-shadow:0 4px 12px rgba(93,177,243,.3)
+    }
+    .navbar-brand{font-weight:700;font-size:1.4rem;color:white!important}
+    .navbar-nav .nav-link{
+      color:white!important;
+      padding:8px 16px;
+      border-radius:8px;
+      transition:.3s;
+    }
+    .navbar-nav .nav-link:hover{
+      background:rgba(255,255,255,.2);
+      transform:translateY(-2px)
+    }
+    .navbar-nav .nav-link.active{
+      background:rgba(255,255,255,.3);
+      font-weight:600
+    }
+
+    /* HERO SECTION */
+      .hero{
+      width: 100%;
+      height: 90vh;
+      background: url("../static/assets/GAMBARSEKOLAH.png") center / cover no-repeat;
+      position: relative;
+      color: white;
+    }
+
+
+    .overlay{
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,.55);
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+    }
+
+    .section-box{
+      background:white;
+      padding:20px;
+      border-radius:8px;
+      box-shadow:0 0 8px rgba(0,0,0,.2);
+      margin-bottom:25px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: white;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+      .profile-section {
+      padding: 80px 10%;
+      background: #f4f8fb;
+    }
+
+    .profile-box {
+      background: white;
+      padding: 50px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,.08);
+      margin-bottom: 60px;
+      text-align: center;
+    }
+
+    .profile-box h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: #0b2c4d;
+    }
+
+    .profile-box p {
+      font-size: 1.1rem;
+      color: #555;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+      gap: 30px;
+    }
+
+    .profile-card {
+      background: white;
+      padding: 40px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.08);
+      transition: 0.4s ease;
+      text-align: center;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 50px rgba(0,0,0,.15);
+    }
+
+    .profile-card i {
+      font-size: 50px;
+      color: #2e86de;
+      margin-bottom: 20px;
+    }
+
+    .profile-card h4 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0b2c4d;
+    }
+
+    .profile-card p {
+      color: #555;
+      font-size: 1rem;
+    }
+
+    /* FOOTER */
+    .footer {
+    background: linear-gradient(135deg, #4fa3e3, #2c7be5);
+    color: white;
+    padding-top: 60px;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  .footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    padding: 0 40px 50px;
+  }
+
+  .footer h3 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .footer h4 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    position: relative;
+  }
+
+  .footer h4::after {
+    content: "";
+    width: 40px;
+    height: 3px;
+    background: #ffc107;
+    display: block;
+    margin-top: 8px;
+    border-radius: 5px;
+  }
+
+  .footer p,
+  .footer li {
+    color: rgba(255,255,255,0.9);
+    line-height: 1.8;
+    font-size: 0.95rem;
+  }
+
+  .footer-links ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .footer-links li {
+    margin-bottom: 8px;
+  }
+
+  .footer-contact i {
+    color: #ffc107;
+    margin-right: 10px;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.15);
+    font-size: 0.9rem;
+  }
+
+
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<div class="container d-flex justify-content-between align-items-center">
+<a class="navbar-brand" href="{% url 'home' %}">Global Insight School</a>
+<ul class="navbar-nav d-flex flex-row gap-2">
+<li><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+<li><a class="nav-link" href="{% url 'profile' %}">Profile</a></li>
+<li><a class="nav-link" href="{% url 'ppdb' %}">PPDB</a></li>
+<li><a class="nav-link" href="{% url 'galeri' %}">Galeri</a></li>
+<li><a class="nav-link" href="{% url 'lokasi' %}">Lokasi</a></li>
+</ul>
+</div>
+</nav>
+
+
+  <!-- HERO SECTION -->
+    <section class="hero">
+    <div class="hero-content">
+      <h1>Selamat Datang di Global Insight School</h1>
+      <p>Mencetak generasi cerdas, berkarakter, dan berprestasi</p>
+      <a href="{% url 'profile' %}" class="btn btn-warning">Lihat Profil</a>
+    </div>
+  </section>
+
+
+  <!-- PROFILE SECTION -->
+  <div class="container mt-4">
+
+    <section class="profile-section">
+  <div class="profile-box">
+    <h2>Profil Global Insight School</h2>
+    <p>
+      Global Insight School berkomitmen menghadirkan pendidikan berkualitas tinggi
+      dengan pendekatan modern, lingkungan kondusif, dan penguatan karakter untuk
+      mencetak generasi unggul berdaya saing global.
+    </p>
+  </div>
+
+  <div class="profile-grid">
+    <div class="profile-card">
+      <i class="bi bi-person-badge"></i>
+      <h4>Tenaga Pendidik</h4>
+      <p>Guru profesional dan berpengalaman di bidangnya.</p>
+    </div>
+
+    <div class="profile-card">
+      <i class="bi bi-building"></i>
+      <h4>Fasilitas</h4>
+      <p>Ruang kelas modern, laboratorium, dan perpustakaan lengkap.</p>
+    </div>
+
+    <div class="profile-card">
+      <i class="bi bi-tree"></i>
+      <h4>Lingkungan</h4>
+      <p>Lingkungan belajar aman, nyaman, dan kondusif.</p>
+    </div>
+  </div>
+</section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-brand">
+      <h3>Global Insight School</h3>
+      <p>Jl. Pendidikan No. 123<br>Jakarta Selatan</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Unit Sekolah</h4>
+      <ul>
+        <li>SD Global Insight</li>
+        <li>SMP Global Insight</li>
+        <li>SMA Global Insight</li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Hubungi Kami</h4>
+      <p><i class="bi bi-envelope"></i> info@globalinsight.sch.id</p>
+      <p><i class="bi bi-telephone"></i> (021) 1234 5678</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Global Insight School — All Rights Reserved
+  </div>
+</footer>
+
+
+</body>
+</html>
